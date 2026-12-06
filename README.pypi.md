@@ -2,11 +2,17 @@
 
 Independent native **HappyHorse** video tools for CrewAI. Provided by **Ace Data Cloud**, not an official HappyHorse or CrewAI product. This is a standalone service package; no all-services bundle or generic provider setup is required.
 
-[简体中文](https://github.com/AceDataCloud/HappyHorseCrewAI/blob/700945e95b53786329f16e722d61b6af4b3d1c1b/readme/README_zh_Hans.md) · [Current models and prices](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen&utm_content=happyhorsecrewai_package_pricing)
+[简体中文](https://github.com/AceDataCloud/HappyHorseCrewAI/blob/700945e95b53786329f16e722d61b6af4b3d1c1b/readme/README_zh_Hans.md) · [Current models and prices](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen)
 
 ## 1. Install the stable release
 
-The Ace-maintained **HappyHorse** native CrewAI tools are merged on main and released as **0.1.0**. This is a standalone service package. It is **not an official CrewAI/AMP catalog listing**, and no PyPI publication is claimed yet. Install the public wheel with its exact SHA256:
+Install the published package from [PyPI](https://pypi.org/project/crewai-happyhorse/):
+
+```bash
+python -m pip install crewai-happyhorse
+```
+
+For a hash-pinned installation of the original release, use the wheel below.
 
 ```bash
 uv add 'crewai-happyhorse @ https://github.com/AceDataCloud/HappyHorseCrewAI/releases/download/v0.1.0/crewai_happyhorse-0.1.0-py3-none-any.whl#sha256=a8f111bcec1be13c8c7cae792c6301cb5c651bc5d11eb00a44241659b3d95c92'
@@ -18,13 +24,13 @@ Or install the exact merged source:
 uv add 'crewai-happyhorse @ git+https://github.com/AceDataCloud/HappyHorseCrewAI.git@700945e95b53786329f16e722d61b6af4b3d1c1b'
 ```
 
-[Stable release](https://github.com/AceDataCloud/HappyHorseCrewAI/releases/tag/v0.1.0) · [Merged source](https://github.com/AceDataCloud/HappyHorseCrewAI/commit/700945e95b53786329f16e722d61b6af4b3d1c1b). Tags and pages are informational; the immutable source SHA or wheel SHA256 binds the artifact. Historical previews remain unchanged and are not the recommended version. When an existing authorized PyPI publisher can publish after the shared new-project quota resets, the normal `uv add crewai-happyhorse` command will become available; do not assume publication before registry readback.
+[Stable release](https://github.com/AceDataCloud/HappyHorseCrewAI/releases/tag/v0.1.0) · [Merged source](https://github.com/AceDataCloud/HappyHorseCrewAI/commit/700945e95b53786329f16e722d61b6af4b3d1c1b). Tags and pages are informational; the immutable source SHA or wheel SHA256 binds the artifact. Historical previews remain unchanged and are not the recommended version.
 
 CrewAI requires Python3.10–3.13. Complete Linux installation, tests and clean-wheel checks passed. Intel macOS may lack the mandatory lancedb wheel; use a supported Linux environment instead of skipping dependencies for production.
 
 ## 2. Register / sign in and get your own API Token
 
-1. Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen&utm_content=happyhorsecrewai_package_api_key); register and sign in.
+1. Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen); register and sign in.
 2. Open **General application**, check **HappyHorse** service access, current model price and balance. A service-specific application can only use its entitled service.
 3. Copy the selected API Key using icon **1**, or **Manage Keys** **2** → **Create** for a separate `HappyHorse CrewAI` key.
 
@@ -37,6 +43,10 @@ CrewAI requires Python3.10–3.13. Complete Linux installation, tests and clean-
 Historical authentic Ace screenshots reused unchanged from SunoDify commit `8d3d03570e73324220f111f7fe343da0792a8071`, retrieved 2026-10-18. The second image's old name `Dify tutorial` is an example only: use `HappyHorse CrewAI`. No visible real credential is included; [image sources](https://raw.githubusercontent.com/AceDataCloud/HappyHorseCrewAI/700945e95b53786329f16e722d61b6af4b3d1c1b/assets/tutorial/source.json).
 
 Set the raw consumer Token in environment variable `ACEDATACLOUD_API_KEY` through secure terminal input or a secret manager. It is not a `platform-...` management Token and must not include `Bearer `, spaces or quotation marks. Never place it in prompts, screenshots, committed `.env` or workflow exports. `api_key=...` may be supplied from secure credential storage and is excluded from serialization.
+
+```bash
+export ACEDATACLOUD_API_KEY="YOUR_APPLICATION_API_KEY"
+```
 
 ## 3. Add the named native tools
 
@@ -61,7 +71,7 @@ The two discoverable tool names are **HappyHorse by Ace Data Cloud - Generate Vi
 
 Explicit actions `generate`, `image_to_video`, `reference_to_video`, `video_edit` use prompt plus the matching image_url/image_urls/video_url; reference fields are required for those actions. Resolution is uppercase `720P/1080P`; duration 3..15; ratio, watermark, audio_setting auto/origin and seed retain service spelling. The selected public model must support that action; no automatic replacement.
 
-Check [the current model catalog and price](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen&utm_content=happyhorsecrewai_package_first_use) before calling; model IDs are passed unchanged and no substitute model is added. The following values are examples from the pinned current API contract, not permanent defaults. **Executing generation is billable**; this guide does not run it.
+Check [the current model catalog and price](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen) before calling; model IDs are passed unchanged and no substitute model is added. The following values are examples from the pinned current API contract, not permanent defaults. **Executing generation is billable**; this guide does not run it.
 
 ```python
 import json
